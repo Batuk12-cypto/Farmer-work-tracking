@@ -1,0 +1,326 @@
+.dashboard-charts-row {
+    display: flex;
+    gap: 2em;
+    flex-wrap: wrap;
+    margin-bottom: 2em;
+}
+.dashboard-chart-box {
+    flex: 1 1 350px;
+    min-width: 320px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(34,139,34,0.07);
+    padding: 1.5em;
+    margin-bottom: 1em;
+}
+
+@media (max-width: 900px) {
+    .dashboard-charts-row {
+        flex-direction: column;
+        gap: 1em;
+    }
+    .dashboard-chart-box {
+        min-width: unset;
+        padding: 1em 0.5em;
+    }
+}
+.filter-form {
+    flex-wrap: wrap;
+    gap: 1em;
+    display: flex;
+    align-items: end;
+}
+.filter-form > div {
+    min-width: 140px;
+    flex: 1 1 140px;
+}
+    
+/* Responsive filter form for work records */
+.filter-form {
+        margin-bottom: 1.5em;
+        display: flex;
+        gap: 1em;
+        flex-wrap: wrap;
+        align-items: end;
+}
+
+@media (max-width: 700px) {
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5em;
+        padding: 0 0.5em;
+    }
+    .filter-form > div {
+        width: 100%;
+        margin-bottom: 0.5em;
+    }
+    .filter-form label {
+        font-size: 1em;
+        margin-bottom: 0.2em;
+    }
+    .filter-form input[type="text"],
+    .filter-form input[type="date"],
+    .filter-form input[type="submit"],
+    .filter-form button {
+        width: 100%;
+        font-size: 1em;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        min-width: 100%;
+        flex-direction: row;
+        gap: 0.5em;
+        padding: 1em 0.5em;
+        box-shadow: none;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .main-content {
+        padding: 1.2em 0.5em;
+    }
+    .dashboard-cards-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .card {
+        min-width: unset;
+        margin: 0.5em 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-bar, .footer {
+        font-size: 1em;
+        padding: 0.7em 0.5em;
+    }
+    .logo span {
+        font-size: 1em;
+    }
+    .sidebar nav a {
+        font-size: 1em;
+        padding: 0.3em 0.5em;
+    }
+    .filter-form {
+        flex-direction: column;
+        gap: 0.5em;
+    }
+    .filter-form > div {
+        min-width: unset;
+        flex: 1 1 auto;
+    }
+    .table th, .table td {
+        padding: 0.4em;
+        font-size: 0.95em;
+    }
+    .card {
+        padding: 0.7em;
+    }
+}
+
+.table {
+    width: 100%;
+    overflow-x: auto;
+    /* display: block; */
+}
+
+/* Responsive table wrapper for horizontal scroll on mobile */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2em;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(34,139,34,0.07);
+    min-width: 700px;
+}
+
+@media (max-width: 700px) {
+    .table {
+        min-width: 600px;
+    }
+    .table-responsive {
+        margin-left: -8px;
+        margin-right: -8px;
+    }
+}
+
+body {
+    background: #f6fff6;
+    color: #222;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    background: #228B22;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1em 2em;
+    font-size: 1.5em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(34,139,34,0.08);
+}
+.logo span {
+    margin-left: 0.5em;
+}
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+.profile-icon {
+    font-size: 1.3em;
+}
+.logout-btn {
+    background: #fff;
+    color: #228B22;
+    border: none;
+    padding: 0.4em 1.2em;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+.logout-btn:hover {
+    background: #145214;
+    color: #fff;
+}
+
+.container {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.sidebar {
+    background: #e8f5e9;
+    min-width: 210px;
+    padding: 2em 1em 2em 1.5em;
+    box-shadow: 2px 0 8px rgba(34,139,34,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+}
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+}
+.sidebar nav a {
+    color: #228B22;
+    text-decoration: none;
+    font-size: 1.15em;
+    font-weight: 500;
+    padding: 0.5em 0.8em;
+    border-radius: 5px;
+    transition: background 0.2s, color 0.2s;
+}
+.sidebar nav a:hover, .sidebar nav a.active {
+    background: #228B22;
+    color: #fff;
+}
+
+.main-content {
+    flex: 1 1 auto;
+    padding: 2.5em 3em;
+    min-width: 0;
+}
+
+.flashes {
+    list-style: none;
+    padding: 0;
+    color: #b22222;
+    font-size: 1.1em;
+}
+
+button, input[type="submit"] {
+    background: #228B22;
+    color: #fff;
+    border: none;
+    padding: 0.7em 1.5em;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1em;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+button:hover, input[type="submit"]:hover {
+    background: #145214;
+}
+
+input, select {
+    font-size: 1.1em;
+    padding: 0.5em;
+    margin: 0.5em 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    /* width: 75%; */
+}
+
+form {
+    max-width: 400px;
+    margin: 2em auto;
+    background: #fff;
+    padding: 2em;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(34,139,34,0.1);
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(34,139,34,0.1);
+    padding: 1em;
+    margin: 1em 0;
+    text-align: center;
+    display: inline-block;
+    min-width: 220px;
+    min-height: 120px;
+    vertical-align: top;
+}
+
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 0.8em;
+    text-align: left;
+}
+.table th {
+    background: #228B22;
+    color: #fff;
+}
+.table tr:nth-child(even) {
+    background: #f6fff6;
+}
+
+.footer {
+    background: #228B22;
+    color: #fff;
+    text-align: center;
+    padding: 1em 0;
+    font-size: 1.1em;
+    margin-top: auto;
+    letter-spacing: 0.5px;
+}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Work Records - Farmer Work Tracker{% endblock %}
+{% block content %}
+<h2>All Work Records</h2>
+<form method="get" class="filter-form" style="margin-bottom:1.5em; display:flex; gap:1em; flex-wrap:wrap; align-items:end;">
+    <div>
+        <label for="start_date">From:</label><br>
+        <input type="date" id="start_date" name="start_date" value="{{ request.args.get('start_date', '') }}">
+    </div>
+    <div>
+        <label for="end_date">To:</label><br>
+        <input type="date" id="end_date" name="end_date" value="{{ request.args.get('end_date', '') }}">
+    </div>
+    <div>
+        <label for="client">Client Name:</label><br>
+        <input type="text" id="client" name="client" value="{{ request.args.get('client', '') }}" placeholder="Type part of a name">
+    </div>
+    <div>
+        <label for="work_type">Task:</label><br>
+        <input type="text" id="work_type" name="work_type" value="{{ request.args.get('work_type', '') }}" placeholder="Task type">
+    </div>
+    <div>
+        <input type="submit" value="Filter">
+        <a href="{{ url_for('work_records') }}"><button type="button">Clear</button></a>
+    </div>
+</form>
+{% if entries %}
+<div class="table-responsive">
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Task</th>
+            <th>Client</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in entries %}
+        <tr>
+            <td>{{ entry['date'] }}</td>
+            <td>{{ entry['work_type'] }}</td>
+            <td>{{ entry['client'] }}</td>
+            <td>{{ entry['hours'] }}</td>
+            <td>{{ entry['rate'] }}</td>
+            <td>{{ entry['total'] }}</td>
+            <td>
+                <!-- Placeholder for edit/delete actions -->
+                <button title="Edit" disabled>✏️</button>
+                <button title="Delete" disabled>🗑️</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<div style="margin-top:1em; font-size:1.1em; font-weight:bold; color:#228B22;">Total Amount: ₹{{ total_amount }}</div>
+{% else %}
+<p>No work records found.</p>
+{% endif %}
+{% endblock %}

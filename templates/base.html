@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Farmer Work Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="logo">🚜 <span>Farmer Work Tracker</span></div>
+        <div class="user-profile">
+            <span class="profile-icon">👤</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </header>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+                <a href="{{ url_for('work_entry') }}">➕ Add Work</a>
+                <a href="{{ url_for('work_records') }}">📁 Work Records</a>
+                <!-- <a href="{{ url_for('reports') }}">📈 Reports</a> -->
+                <!-- <a href="#">⚙️ Settings</a> -->
+            </nav>
+        </aside>
+        <!-- Main Content -->
+        <main class="main-content">
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <ul class="flashes">
+                {% for message in messages %}
+                  <li>{{ message }}</li>
+                {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <footer class="footer">
+        © 2025 Farmer Work Tracker <br> Made with ❤️ for Farmers
+    </footer>
+</body>
+</html>

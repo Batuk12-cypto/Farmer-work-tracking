@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Farmer Work Tracker{% endblock %}
+{% block content %}
+<div class="dashboard-welcome-row">
+    <div>
+        <h2>Welcome, {{ user_name }} 👋</h2>
+        <div class="dashboard-date">{{ now.strftime('%A, %d %B %Y') }}</div>
+    </div>
+    <div>
+        <a href="{{ url_for('work_entry') }}"><button>➕ Add Work Entry</button></a>
+    </div>
+</div>
+
+<div class="dashboard-cards-row">
+    <div class="card stat-card"><span class="stat-icon">🕒</span><div>Total Work Hours</div><div class="stat-value">{{ stats['total_hours'] }} hrs</div></div>
+    <div class="card stat-card"><span class="stat-icon">💰</span><div>Total Earnings</div><div class="stat-value">₹{{ stats['total_earnings'] }}</div></div>
+    <div class="card stat-card"><span class="stat-icon">👨‍🌾</span><div>Total Clients</div><div class="stat-value">{{ stats['client_count'] }}</div></div>
+    <div class="card stat-card"><span class="stat-icon">🌱</span><div>Tasks Completed</div><div class="stat-value">{{ stats['task_count'] }}</div></div>
+</div>
+
+<h3 style="margin-top:2em;">Recent Work Entries</h3>
+{% if recent_entries %}
+<div class="table-responsive">
+<table class="table" id="dash">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Task</th>
+            <th>Client</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in recent_entries %}
+        <tr>
+            <td>{{ entry['date'] }}</td>
+            <td>{{ entry['work_type'] }}</td>
+            <td>{{ entry['client'] }}</td>
+            <td>{{ entry['hours'] }}</td>
+            <td>{{ entry['rate'] }}</td>
+            <td>{{ entry['total'] }}</td>
+            <td>
+                <!-- Placeholder for edit/delete actions -->
+                <button title="Edit" disabled>✏️</button>
+                <button title="Delete" disabled>🗑️</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<div style="text-align:right; margin-top:0.5em;">
+    <a href="{{ url_for('work_records') }}"><button>View All</button></a>
+</div>
+{% else %}
+<p>No recent entries.</p>
+{% endif %}
+
+{% endblock %}

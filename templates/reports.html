@@ -1,0 +1,63 @@
+<!-- {% extends 'base.html' %}
+{% block title %}Reports - Farmer Work Tracker{% endblock %}
+{% block content %}
+<h2>Reports & Insights</h2>
+<div class="dashboard-charts-row">
+    <div class="dashboard-chart-box">
+        <h4>Earnings Over Time</h4>
+        <div style="overflow-x:auto;">
+            <canvas id="earningsLineChart" height="180" style="min-width:320px;"></canvas>
+        </div>
+    </div>
+    <div class="dashboard-chart-box">
+        <h4>Task Breakdown</h4>
+        <div style="overflow-x:auto;">
+            <canvas id="workTypeChart" height="180" style="min-width:320px;"></canvas>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const earningsLabels = {{ earnings_over_time.labels | tojson | safe }};
+    const earningsData = {{ earnings_over_time.data | tojson | safe }};
+    const earningsCtx = document.getElementById('earningsLineChart').getContext('2d');
+    new Chart(earningsCtx, {
+        type: 'line',
+        data: {
+            labels: earningsLabels,
+            datasets: [{
+                label: 'Earnings',
+                data: earningsData,
+                borderColor: '#228B22',
+                backgroundColor: 'rgba(34,139,34,0.1)',
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+    const workTypeLabels = {{ work_type_data | map(attribute='work_type') | list | tojson | safe }};
+    const workTypeCounts = {{ work_type_data | map(attribute='count') | list | tojson | safe }};
+    const workTypeCtx = document.getElementById('workTypeChart').getContext('2d');
+    new Chart(workTypeCtx, {
+        type: 'pie',
+        data: {
+            labels: workTypeLabels,
+            datasets: [{
+                label: 'Work Type Count',
+                data: workTypeCounts,
+                backgroundColor: [
+                    '#228B22', '#6B8E23', '#98FB98', '#BDB76B', '#8FBC8F', '#2E8B57', '#66CDAA'
+                ],
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+</script>
+{% endblock %} -->

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Add Work Entry - Farmer Work Tracker{% endblock %}
+{% block content %}
+<h2>Add Work Entry</h2>
+<form method="post" action="{{ url_for('work_entry') }}">
+    <label for="date">Date:</label><br>
+    <input type="date" id="date" name="date" required><br>
+    <label for="work_type">Work Type:</label><br>
+    <select id="work_type" name="work_type" required>
+        <option value="">Select</option>
+        <option value="Plowing">Plowing</option>
+        <option value="Sowing">Sowing</option>
+        <option value="Irrigation">Irrigation</option>
+        <option value="Harvesting">Harvesting</option>
+        <option value="Other">Other</option>
+    </select><br>
+    <label for="hours">Hours Worked:</label><br>
+    <input type="number" id="hours" name="hours" step="0.1" min="0" required><br>
+    <label for="rate">Rate (per hour/task):</label><br>
+    <input type="number" id="rate" name="rate" step="0.01" min="0" required><br>
+    <label for="client">Client Name:</label><br>
+    <input type="text" id="client" name="client" required><br>
+    <input type="submit" value="Add Entry">
+</form>
+{% if entries %}
+<h3>Your Work Entries</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Work Type</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Client</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in entries %}
+        <tr>
+            <td>{{ entry['date'] }}</td>
+            <td>{{ entry['work_type'] }}</td>
+            <td>{{ entry['hours'] }}</td>
+            <td>{{ entry['rate'] }}</td>
+            <td>{{ entry['client'] }}</td>
+            <td>{{ entry['total'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}
